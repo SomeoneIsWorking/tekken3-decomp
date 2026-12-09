@@ -48,7 +48,7 @@ DisplayPreset = 0x800B0840; // type:func
 // CD
 CdInit = 0x8006AB64; // type:func
 CdXaState = 0x8006B6FC; // type:func
-CdStop = 0x8006BC98; // type:func
+CdAudioFade = 0x8006BC98; // type:func
 LoaderCancel = 0x8006BEA8; // type:func
 bns_queue_read = 0x8006BF20; // type:func
 LoaderStartRead = 0x8006C084; // type:func
