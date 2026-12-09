@@ -64,3 +64,21 @@ display/frame boundary, a final-presentation A/B must show a bit-identical 4:3 c
 vertical projection, horizontal translation about the widened centre without scale change, and new
 scene geometry in the added margins.
 
+
+## Ground grid and view words (2026-12-09)
+
+`GroundGridSubmit` (`0x80048FF8`) is the tiled ground (`FUN_8006D014`'s stage tiles are the other floor path). It
+projects the cell corners (`0x8004ADC4`, `0x8004A364` fill the scratchpad SXY words and depth halfwords), then links
+one 12-word POLY_GT4 per cell into the ordering table (`0x800A8C54`'s block, bucket `0xFF4 - 4 * order`). A cell is
+kept when one corner has `0 <= SY < 480` and one has `SX < 368` as an unsigned halfword, so a quad wholly in a margin
+is dropped: a thirteenth horizontal cull next to the twelve in `StageClip`/`EffectClip`.
+
+`SetViewDimensions` (`0x80080A40`) stores the view width/height at `0x800ADEF4`/`0x800ADF14`, derives
+`(h << 14) / w / 3` into `0x800ADFA0` and `ViewCentre` (`0x80081148`) halves them into `0x800A918C/E`. `0x800A3BB4`
+is the draw-environment clip width the title builds from the view width (`0x80080C60`). Only the display-list builders
+and GPU read them; handing the guest the retail 384x480 keeps the picture, so widening is host-side.
+
+Words that differ between a 4:3 and a 16:9 fight at the same tick, all draw-only: `0x800A08CC`-`0x800A08DD`,
+`0x800A0978` (the stage clipper's per-buffer produced-bytes/capacity slots and running packet pointer, read by
+`StageSubmit`/`StageClip`), ordering-table entries, `0x800A8680` (a root-counter 2 snapshot for the SIO timeout in
+`FUN_800932A0`/`FUN_80093478`), the packet arenas `0x800ED168`-`0x800F38B1`, and dead stack below the live frame.
