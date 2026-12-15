@@ -198,7 +198,15 @@ declared host-architecture performance.
   the VS screen; phase 4 waits 60 fields from phase 2. The effect clipper `FUN_8006E44C` writes only the tag and
   the four vertex words of its 9-word packet; the stage clipper `FUN_8006CC28` also copies word 1.
 - where: `game/frame/fight_warp.*`
-- gap: Arcade mode, stage choice independent of the characters, and the Force/Ball/Theatre modes are unread.
+- evidence (2026-12-16): `MenuGameStart` (`0x800DA910`) handles every game type and enters mode 7; its second
+  argument is the choosing pads (bit 0 pad 1), whose side becomes human. The menu's entries are `g_MenuEntries`
+  (`0x800B8E44`); TEKKEN BALL MODE is hidden while `g_TekkenBallUnlock` is 0. VS and Tekken Ball select in mode 10;
+  arcade and Tekken Force in overlay mode 9 (`0x8010FF4C`), whose phase 1 waits on both players and phase 2
+  (`OnePlayerSelectCommit`) copies each human's choice from `g_OnePlayerSelect` (`0x80118628`). Mode 8 phases 2-4
+  are the VS screen: phase 2 stamps `g_ModeStartField`, phase 3 loads the fighters, phase 4 stores phase 5 once
+  60 fields have passed since phase 2, with no Start test. An arcade loss runs phase 9 (`0x800B105C`), then phase
+  10 (CONTINUE? 9..1, YOU LOSE), then the ranking modes 16/17 when not continued.
+- gap: stage choice independent of the characters, Theatre, and the round intro's own state are unread.
 
 ## Widescreen ownership and enhancement
 
