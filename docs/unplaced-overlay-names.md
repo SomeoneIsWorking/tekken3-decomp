@@ -23,6 +23,7 @@ logical index Tekken3-xport tags the function with (`SLUS_004.02-BNS-logical-NN`
 | `0x800F18E8` | `Mode15` | 09 |
 | `0x800FF0C4` | `Mode19` | 08 |
 | `0x8010FF4C` | `Mode9` | 04 |
+| `0x800B4914` | `ScrollBackdrop` (game type 8's backdrop: rows of seven 64x64 sprites from the scroll; `StageDraw` calls it) | not measured |
 
 Data in the same range, read while that overlay is resident:
 
@@ -34,3 +35,7 @@ Data in the same range, read while that overlay is resident:
 | `0x800EC526` | `g_MovieResult` (`-1` end, `-2` skipped) | `MovieStep` |
 | `0x800EC528` | `g_MoviePhase` | `MovieStep` |
 | `0x800EC548` | `g_MovieFirstSector` | `MovieStep` |
+| `0x800B6B94`..`0x800B6BB0` | `ScrollBackdrop` state: map columns, rows, tile word and CLUT maps, scroll divisor, OT bucket, slope angle, stage kind | `ScrollBackdrop` |
+| `0x800B6C0C` | `g_BackdropScroll` (the view's x before the divisor) | `ScrollBackdrop` |
+| `0x800B6C10` | `g_BackdropEndShown` (nonzero: only the end sprite) | `ScrollBackdrop` |
+| `0x800B6B34` | `g_BackdropMarkers` (three 4-word sprites per buffer) | `ScrollBackdrop` |
