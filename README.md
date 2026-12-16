@@ -13,6 +13,19 @@ No game bytes are ever committed here: not the executable, not `TEKKEN3.BNS`, no
 Copy `TEKKEN3/SLUS_004.02` from your own disc to `disc/SLUS_004.02` (gitignored). The config carries the file's
 SHA-1 and splat refuses a mismatch.
 
+## Progress
+
+Counted by re-harness's `tools/decomp_progress.py` over the split: C is functions written in matched C, by count and by code bytes; named is functions the symbol map names; noted is functions a doc under `docs/` describes.
+
+<!-- progress -->
+| image | functions | C | C (bytes) | named | noted |
+|---|---:|---:|---:|---:|---:|
+| slus_004.02 | 1392 | 0.0 % | 0.0 % | 6.3 % | 6.8 % |
+| **all** | **1392** | **0.0 %** | **0.0 %** | **6.3 %** | **6.8 %** |
+
+As of 2026-12-16.
+<!-- /progress -->
+
 ## Split
 
 ```
