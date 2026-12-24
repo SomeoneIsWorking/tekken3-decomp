@@ -39,6 +39,8 @@ Data in the same range, read while that overlay is resident:
 | `0x800B8D58` | `g_SelectionBlock` (per player `0xAC` bytes, `character << 2 \| costume` at `+0x50`) | `Mode10_CharacterSelect` |
 | `0x800B981C` | `g_MovieDescriptors` | `MovieStep` |
 | `0x800B9C70` | `g_MovieTable` (entry 0 is descriptor 21) | `MovieStep` |
+| `0x800EC020` | `g_OptionPage` (0 list, 1 GAME OPTION, 2 RECORDS, 3 MEMORY CARD, 4 KEY CONFIGURATION, 5 DISPLAY ADJUST, 6 leaves) | `Mode5` |
+| `0x800EAD24` | `g_OptionPages` (52 bytes a page: open row at `+4`, 20-byte rows at `+0x20`, title at `+0x24`, row count at `+0x28`; a row is value address, label, value names, then kind, count and page) | `Mode5` |
 | `0x800EC526` | `g_MovieResult` (`-1` end, `-2` skipped) | `MovieStep` |
 | `0x800EC528` | `g_MoviePhase` | `MovieStep` |
 | `0x800EC548` | `g_MovieFirstSector` | `MovieStep` |
